@@ -1,5 +1,14 @@
 # Historial de versiones — Universal Manga Downloader
 
+## v3.3.1 (2026-11-30)
+
+### Soporte multi-disco y portabilidad total
+- **Detección inteligente de raíz de almacenamiento (`AppPaths::resolve_with_env`)**: funciona desde cualquier disco (`C:`, `D:`, `E:`, `F:`, USB o carpeta portátil) sin asumir `D:\`; verifica permisos de escritura y recurre automáticamente a `%LOCALAPPDATA%` si el ejecutable está en una carpeta protegida (ej. `Program Files`).
+- **Auto-recuperación al cambiar de disco (`load_settings`)**: si `downloadDir` apuntaba a una unidad desconectada o movida entre PCs, reasigna automáticamente la ruta de descargas a la unidad activa sin errores de inicio.
+- **Selector rápido de discos en Configuración (`list_available_drives`)**: enumera todas las unidades conectadas con espacio libre (`Disco C:`, `Disco D:`, `Disco E: (USB)`, etc.) para cambiar el destino en un clic además del selector de carpeta.
+- **Importación histórica desde cualquier disco (`import_legacy_history`)**: busca automáticamente bibliotecas anteriores en todos los discos conectados o permite elegir cualquier carpeta manualmente (`Elegir carpeta`).
+- **Worker y scripts portátiles sin rutas fijas**: rutas relativas al directorio actual en `build_release.cmd` / `run_dev.cmd` y mensajes dinámicos en `ExtractorRegistry` y la UI.
+
 ## v3.3.0 (2026-11-30)
 
 ### Correcciones y mejoras

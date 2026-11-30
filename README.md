@@ -1,6 +1,6 @@
-# Universal Manga Downloader v3.3.0
+# Universal Manga Downloader v3.3.1
 
-Aplicación de escritorio para Windows (Tauri 2 + Rust + TypeScript + React) orientada a descargar series públicas de Manga, Manhwa y Manhua en formato CBZ, ZIP, EPUB o carpetas de imágenes con reanudación segura, control de cola e historial SQLite.
+Aplicación de escritorio para Windows (Tauri 2 + Rust + TypeScript + React) orientada a descargar series públicas de Manga, Manhwa y Manhua en formato CBZ, ZIP, EPUB o carpetas de imágenes en cualquier disco local o externo (`C:`, `D:`, `E:`, USB), con reanudación segura, control de cola e historial SQLite.
 
 ## Características principales
 
@@ -24,7 +24,7 @@ Aplicación de escritorio para Windows (Tauri 2 + Rust + TypeScript + React) ori
 ## Desarrollo y compilación
 
 ```powershell
-cd "D:\Universal Manga Downloader\app"
+cd "<carpeta>\app"
 npm install
 npm run worker:build
 npm test
@@ -35,7 +35,7 @@ cargo test --manifest-path src-tauri/Cargo.toml
 Para generar el ejecutable de distribución:
 
 ```cmd
-"D:\Universal Manga Downloader\build_release.cmd"
+build_release.cmd
 ```
 
 ## Términos, Condiciones y Licencia
