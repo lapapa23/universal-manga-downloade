@@ -37,3 +37,9 @@ Para generar el ejecutable de distribución:
 ```cmd
 "D:\Universal Manga Downloader\build_release.cmd"
 ```
+
+## Términos, Condiciones y Licencia
+
+- **Licencia**: [MIT License](./LICENSE) — software libre entregado "tal cual" (`AS IS`), sin garantías.
+- **Términos y Condiciones de Uso**: consulta [TERMS.md](./TERMS.md). El software está destinado exclusivamente a respaldo/lectura personal sin conexión de contenido públicamente accesible, respetando los derechos de autor, los Términos de Servicio de cada plataforma y `robots.txt`. No elude muros de pago ni CAPTCHAs, y el usuario asume total responsabilidad por su uso.
+
