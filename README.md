@@ -1,4 +1,4 @@
-# Universal Manga Downloader v3.3.1
+# Universal Manga Downloader v3.3.2
 
 Aplicación de escritorio para Windows (Tauri 2 + Rust + TypeScript + React) orientada a descargar series públicas de Manga, Manhwa y Manhua en formato CBZ, ZIP, EPUB o carpetas de imágenes en cualquier disco local o externo (`C:`, `D:`, `E:`, USB), con reanudación segura, control de cola e historial SQLite.
 

@@ -1,5 +1,20 @@
 # Historial de versiones — Universal Manga Downloader
 
+## v3.3.2 (2026-12-01)
+
+### Correcciones en extractores, verificación de portales y compatibilidad web
+- **Verificación de portales (`healthcheck_site`)**: prioriza la resolución por `siteId` antes de `resolve(url)` y acota reintentos en Node (`12s`, `maxRetries: 2`) y margen en Rust (`26s`), resolviendo el fallo `UNSUPPORTED_SITE` que afectaba a 11 de los 23 portales al comprobar su página principal.
+- **ManhuaPlus (Madara + Liliana `manhuaplus.top`)**: compatibilidad completa con `manhuaplus.top` (listado `#nt_listchapter` / `.list-chapter`, portada `.col-image img` y carga AJAX de páginas mediante `/ajax/image/list/chap/<id>?cache=0`), normalización de URLs de capítulos y `Referer` dinámico según dominio activo.
+- **Resolución directa desde URLs de capítulo**:
+  - **WeebCentral**: ignora `/series/random` de la barra de navegación y enlaces de redes sociales al resolver `/chapters/<id>`, manteniendo respaldo de capítulo único.
+  - **DemonicScans**: resuelve URLs modernas `/title/<slug>/chapter/...` además de `/chaptered.php` hacia `/manga/<slug>`.
+  - **NamiComi**: acepta URLs `/chapter/<id>` y obtiene la obra padre desde `api.namicomi.com`.
+- **Reescritura de subdominios/espejos rotos o lentos y respaldo Madara AJAX**:
+  - Normalización automática de host (`canonicalizeUrlHost`) para evitar subdominios `www.` sin servicio o espejos antiguos (`chapmanganato.gg` → `www.manganato.gg`, `tcbscans.me` / `www.tcbonepiecechapters.com` → `tcbonepiecechapters.com`, `www.rawkuma.net` → `rawkuma.net`, `www.rizzfables.com` → `rizzfables.com`, `www.tapas.io` → `tapas.io`, `www.comic-walker.com` → `comic-walker.com`, `www.namicomi.com` → `namicomi.com`, `www.manhuaplus.*` → raíz).
+  - Priorización de dominios estables y rápidos en Kuaikan (`www.kuaikanmanhua.com`), WEBTOON (`www.webtoons.com`) y Dongman (`www.dongmanmanhua.cn`).
+  - Soporte `POST /ajax/chapters/` (`parseMadaraSeriesWithAjax` + `postText` con validación SSRF y protección anti-bot) en extractores Madara cuando el listado no aparece en HTML estático.
+- **Higiene del repositorio**: `.gitignore` ampliado para proteger `.env`, `.env.*`, `*.db`, `*.sqlite*`, `.DS_Store` y `Thumbs.db`.
+
 ## v3.3.1 (2026-11-30)
 
 ### Soporte multi-disco y portabilidad total
