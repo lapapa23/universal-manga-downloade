@@ -1,5 +1,21 @@
 # Historial de versiones — Universal Manga Downloader
 
+## v3.3.4 (2026-12-02)
+
+### Mini-parche de correcciones para MANGA Plus, Modo Lote PDF, Lector EPUB y UI
+- **MANGA Plus (`mangaplus.ts`)**:
+  - Etiquetado automático por idioma (`[ENG]`, `[ESP]`, `[PTB]`, `[FRA]`, `[IND]`, `[RUS]`, `[THA]`, `[DEU]`, `[ITA]`, `[VIE]`) en el feed `/updates` cuando mezcla idiomas y filtrado por idioma explícito con `?lang=esp` (u otro código compatible).
+  - Compatibilidad ampliada para rutas `/main`, `/featured` y parámetro `?lang=ita`.
+- **Descargas y Portapapeles (`DownloadView.tsx`)**:
+  - Añadida la opción **PDF** en el selector de formato de **Modo Lote**.
+  - Evitada la lectura repetida del portapapeles en cada pulsación de tecla (`urlInputRef`/`analyzedUrlRef`) y bloqueados envíos duplicados simultáneos al analizar (`analyzingRef` y deshabilitación de **"Pegar y analizar"**).
+- **Lector integrado (`reader.rs`, `ReaderModal.tsx`) e Historial (`HistoryView.tsx`)**:
+  - Soporte en el lector integrado para abrir capítulos exportados en **EPUB** además de carpetas y **CBZ/ZIP**, actualizando el texto de ayuda para PDF.
+  - Deshabilitados los botones **Nuevos** y **CRC** mientras exista otra comprobación activa.
+- **Portadas y empaquetado (`downloader.rs`)**:
+  - Añadida cabecera `Origin` derivada junto a `Referer` al cachear portadas remotas en `fetch_cover_data_url`.
+  - Release completo en GitHub con ejecutable Windows x64, paquete portátil ZIP, archivo fuente ZIP y sumas `SHA256SUMS.txt` (corrigiendo la ausencia de binarios en `v3.3.3`).
+
 ## v3.3.3 (2026-12-02)
 
 ### MANGA Plus by SHUEISHA, exportación PDF nativa, lector integrado y mejoras de UX
