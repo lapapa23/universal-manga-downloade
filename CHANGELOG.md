@@ -1,5 +1,21 @@
 # Historial de versiones — Universal Manga Downloader
 
+## v3.3.3 (2026-12-02)
+
+### MANGA Plus by SHUEISHA, exportación PDF nativa, lector integrado y mejoras de UX
+- **Nuevo extractor MANGA Plus (`mangaplus.shueisha.co.jp`, portal n.º 24)**:
+  - Decodificador Protobuf binario propio (`decodeMangaPlusResponse`, `worker-extractors/src/sites/mangaplus.ts`) con transporte binario SSRF-safe `NodeHttpTransport::getBytes`.
+  - Compatible con `https://mangaplus.shueisha.co.jp/updates` (listado de actualizaciones recientes), `/titles/<id>`, `/viewer/<id>`, `/` y `/manga_list/updated`.
+  - Respeta capítulos restringidos a app o suscripción (`MiddleChapters`, marcados `isLocked: true` con error `ACCESS_GATED`) y envía `plus-vw-token` + clave hexadecimal XOR (`drmHash`) compartiendo `decrypt_comicwalker` en `src-tauri/src/downloader.rs`.
+- **Lector integrado (`ReaderModal.tsx` + `src-tauri/src/reader.rs`)**: lectura directa desde la aplicación sobre capítulos descargados (CBZ, carpetas, EPUB/PDF compatibles) manteniendo la página activa ante actualizaciones de telemetría.
+- **Exportación nativa a PDF multipágina (`src-tauri/src/export/pdf.rs`)**: generación ISO 32000-1 con `create_pdf_archive`, validación estructural (`verify_pdf_file` en `export/cbz.rs`) y reanudación rápida de archivos `.pdf` existentes en `downloader.rs`.
+- **Productividad en selección y cola de descargas (`DownloadView.tsx`, `QueueView.tsx`, `commands.rs`)**:
+  - Cache local de portadas con validación SSRF (`fetch_series_cover` bajo `cache/covers`), sinopsis colapsable y detección de URLs compatibles en el portapapeles (`matchSupportedClipboardUrl`).
+  - Selección rápida por rango (`Shift+Click`), botones **Invertir** y **Orden: Original / Recientes**.
+  - Priorización en caliente (`JobQueueGate::reserve_ticket` + `prioritize_job`) y controles masivos en cola (`pause_all_jobs`, `resume_all_jobs`, `clear_finished_jobs`).
+- **Animaciones CRT/CMD accesibles (`terminal.css`, `AnimeTerminalPortrait.tsx`)**: transiciones de arranque, vistas, retícula e indicadores con soporte completo para `prefers-reduced-motion`.
+- **Persistencia SQLite `SCHEMA_VERSION = 2` (`src-tauri/src/db/mod.rs`)** y sincronización de versión a **v3.3.3** en frontend, worker Node y binario Rust/Tauri.
+
 ## v3.3.2 (2026-12-01)
 
 ### Correcciones en extractores, verificación de portales y compatibilidad web
